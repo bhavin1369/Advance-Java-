@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
+         http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd"
+         version="3.1">
+    
+    <display-name>Session Tracking With Counter</display-name>
+    <description>Servlet application to demonstrate session tracking and counter using SessionListener</description>
+    
+    <!-- Session Listener Configuration -->
+    <listener>
+        <description>HttpSessionListener to track and count sessions</description>
+        <listener-class>SessionCounterListener</listener-class>
+    </listener>
+    
+    <!-- Session Configuration -->
+    <session-config>
+        <tracking-mode>COOKIE</tracking-mode>
+        <cookie-config>
+            <http-only>true</http-only>
+            <secure>false</secure>
+        </cookie-config>
+        <timeout>30</timeout>
+    </session-config>
+    
+    <!-- Servlet Configuration -->
+    <servlet>
+        <servlet-name>SessionTrackingServlet</servlet-name>
+        <servlet-class>SessionTrackingServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    
+    <servlet-mapping>
+        <servlet-name>SessionTrackingServlet</servlet-name>
+        <url-pattern>/session</url-pattern>
+    </servlet-mapping>
+    
+    <!-- Welcome Files -->
+    <welcome-file-list>
+        <welcome-file>index.html</welcome-file>
+    </welcome-file-list>
+    
+</web-app>

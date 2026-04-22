@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<users>
+    <!-- User records will be stored here -->
+    <!-- Sample entry:
+    <user>
+        <username>John Doe</username>
+        <email>john@example.com</email>
+        <timestamp>2026-04-10 10:30:45</timestamp>
+    </user>
+    -->
+</users>
